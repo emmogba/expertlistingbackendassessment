@@ -1,0 +1,51 @@
+{
+  "name": "expertlisting-geo-bucket",
+  "version": "1.0.0",
+  "description": "Location normalization system using geo-buckets for consistent property search",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --coverage",
+    "test:watch": "jest --watch",
+    "migrate": "node src/db/migrate.js",
+    "seed": "node src/db/seed.js",
+    "setup": "npm run migrate && npm run seed",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up --build",
+    "docker:dev:down": "docker-compose -f docker-compose.dev.yml down",
+    "docker:prod": "docker-compose up --build -d",
+    "docker:prod:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f app",
+    "docker:seed": "docker-compose exec app node src/db/seed.js"
+  },
+  "keywords": [
+    "geolocation",
+    "property-search",
+    "geo-bucket",
+    "geohash"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.0",
+    "pg": "^8.13.0",
+    "ngeohash": "^0.6.3",
+    "dotenv": "^16.4.5",
+    "express-validator": "^7.2.0",
+    "uuid": "^11.0.3",
+    "helmet": "^8.0.0",
+    "express-rate-limit": "^7.4.1",
+    "hpp": "^0.2.3"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.7",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"],
+    "collectCoverageFrom": ["src/**/*.js"],
+    "coverageDirectory": "coverage"
+  }
+}
